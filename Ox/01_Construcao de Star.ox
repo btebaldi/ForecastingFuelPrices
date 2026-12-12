@@ -20,7 +20,7 @@ main() {
     println("Iniciando um nomo objeto do tipo Database.");
     decl my_database = new Database();
 
-    println("\nCarregando base de dados.");
+    println("\nCarregando base de dados:", txDbase);
     my_database.Load(txDbase);
 
     // Carrega a informação de qual o rank de cada região
@@ -62,7 +62,7 @@ main() {
     }
 
     // Save the database
-    println("(Final) Salvando banco de dados");
+    println("(Final) Salvando banco de dados: ", txDbaseStar);
     my_database.Save(txDbaseStar);
     
     // Clean up

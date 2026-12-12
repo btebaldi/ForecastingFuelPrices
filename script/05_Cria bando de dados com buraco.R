@@ -25,6 +25,18 @@ db_com_buraco <- Gas_agrupo %>%
               values_from = "PRECO_MEDIO_REVENDA",
               names_prefix = "R_")
 
+db_com_buraco |> 
+  arrange(DATA_INICIAL) |> 
+  mutate(D1 = DATA_FINAL - DATA_INICIAL,
+         D2 = DATA_INICIAL - dplyr::lag(DATA_FINAL),
+         n_row = row_number()) |> 
+  group_by(DATA_INICIAL) |> 
+  mutate(count = n()) |> 
+  dplyr::select(n_row, count, DATA_INICIAL, DATA_FINAL, D1, D2) |> 
+  filter(D2 != 1 | count != 1)
+  # filter(n_row %in% c(66:68))
+
+
 
 # completa datas faltantes
 db_com_buraco <- db_com_buraco %>% add_row(DATA_INICIAL = as.Date("2005-08-14"), DATA_FINAL = as.Date("2005-08-20"))

@@ -34,7 +34,7 @@ tbl <- tbl %>% mutate_if(.predicate = is.numeric, .funs = log)
 saveRDS(object = tbl, file = "./database/db_oil_forForecast.rds")
 readr::write_csv(x = tbl, file = "./database/db_oil_forForecast.csv")
 
- tbl <- tbl %>% filter(year(DATA_INICIAL) < 2019)
+tbl <- tbl %>% filter(year(DATA_INICIAL) < 2019)
 
 saveRDS(object = tbl, file = "./database/db_oil_withDummies.rds")
 readr::write_csv(x = tbl, file = "./database/db_oil_withDummies.csv")

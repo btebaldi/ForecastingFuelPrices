@@ -27,6 +27,7 @@ fn <- function(params){
 
 db_com_buraco <- readRDS("./database/db_Ox_com_buraco.rds")
 
+
 colnames(db_com_buraco)
 
 # i = "R_1101_ETANOL_HIDRATADO"

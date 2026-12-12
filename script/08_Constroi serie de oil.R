@@ -19,15 +19,19 @@ tail(tbl)
 tbl <- readRDS(file = "./database/db_Ox_sem_buraco.rds")
 
 
-brent <- read_excel("database/brent.xlsx", 
-                    range = "A7:C4571", col_types = c("date", "numeric", "numeric"),
-                    na = "#N/A N/A")
+brent <- read_excel("database/WTI Brent Cambio.xlsx", 
+                    range = cell_limits(ul = c(7,1), lr = c(NA, 3)),
+                    col_types = c("date", "numeric", "numeric"),
+                    na = "#N/A N/A",
+                    sheet = "Brent")
 
 brent$Date <- as.Date(brent$Date)
 
-WTI <- read_excel("database/WTI.xlsx", 
-                  range = "A7:C4571", col_types = c("date", "numeric", "numeric"),
-                  na = "#N/A N/A")
+WTI <- read_excel("database/WTI Brent Cambio.xlsx", 
+                  range = cell_limits(ul = c(7,1), lr = c(NA, 3)),
+                  col_types = c("date", "numeric", "numeric"),
+                  na = "#N/A N/A",
+                  sheet = "WTI")
 
 WTI$Date <- as.Date(WTI$Date)
 
@@ -45,6 +49,7 @@ for (i in seq_len(nrow(Oil)) ) {
   Oil$WTI[i] <-  mean(tb_wti$PX_LAST, na.rm = TRUE)
 }
 
+summary(Oil[, c("brent", "WTI")])
 
 ggplot(Oil) +
   geom_line(aes(x=DATA_INICIAL, y=brent, colour="brent")) +

@@ -70,6 +70,9 @@ LL_Regiao <- read_excel(level_n_labels_path,
 # disponível pesquisadas foi reduzido em torno de 85% em função dos impactos
 # gerados pela greve dos caminhoneiros.
 
+# Atualmente, o produto 'óleo diesel' se refere ao óleo diesel B S500 comum.
+
+
 
 full_tbl <- read_excel("_database/Raw/semanal-municipios-2018-a-2021_v2.xlsx", na = "-")
 colnames(full_tbl) <- RenameColumns(colnames(full_tbl))
@@ -80,6 +83,11 @@ colnames(tbl) <- RenameColumns(colnames(tbl))
 full_tbl <- dplyr::bind_rows(full_tbl, tbl)
 
 tbl <- read_excel("_database/Raw/semanal-municipios-2024-2025v2.xlsx",  na = "-")
+colnames(tbl) <- RenameColumns(colnames(tbl))
+
+full_tbl <- dplyr::bind_rows(full_tbl, tbl)
+
+tbl <- read_excel("_database/Raw/semanal-municipios-2026v2.xlsx",  na = "-")
 colnames(tbl) <- RenameColumns(colnames(tbl))
 
 full_tbl <- dplyr::bind_rows(full_tbl, tbl)
